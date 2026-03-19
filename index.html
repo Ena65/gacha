@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+<style>
+  body {
+    margin: 0;
+    font-family: sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+    text-align: center;
+  }
+
+  h1 {
+    margin-top: 30px;
+  }
+
+  .gacha-container {
+    margin-top: 50px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: gold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .result {
+    margin-top: 40px;
+    font-size: 24px;
+    min-height: 50px;
+  }
+
+  .card {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 30px;
+    border-radius: 15px;
+    font-size: 22px;
+    animation: fadeIn 0.8s;
+  }
+
+  .N { background: gray; }
+  .R { background: blue; }
+  .SR { background: purple; }
+  .SSR { background: orange; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .animation {
+    font-size: 28px;
+    margin-top: 20px;
+    animation: blink 0.5s infinite alternate;
+  }
+
+  @keyframes blink {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🎮 スマホ風ガチャゲーム</h1>
+
+<div class="gacha-container">
+  <button onclick="startGacha()">ガチャを引く！</button>
+
+  <div id="animation" class="animation"></div>
+  <div id="result" class="result"></div>
+</div>
+
+<script>
+  const characters = [
+    { name: "スライム", rarity: "N", rate: 50 },
+    { name: "ゴブリン", rarity: "N", rate: 30 },
+    { name: "ナイト", rarity: "R", rate: 12 },
+    { name: "魔法使い", rarity: "SR", rate: 6 },
+    { name: "ドラゴン", rarity: "SSR", rate: 2 }
+  ];
+
+  function startGacha() {
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("animation").innerHTML = "ガチャ中...";
+    
+    setTimeout(() => {
+      drawGacha();
+    }, 2000);
+  }
+
+  function drawGacha() {
+    let rand = Math.random() * 100;
+    let sum = 0;
+    let selected;
+
+    for (let char of characters) {
+      sum += char.rate;
+      if (rand <= sum) {
+        selected = char;
+        break;
+      }
+    }
+
+    document.getElementById("animation").innerHTML = "";
+
+    document.getElementById("result").innerHTML = `
+      <div class="card ${selected.rarity}">
+        ${selected.rarity} ★<br>
+        ${selected.name}
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
